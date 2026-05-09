@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -9,87 +8,165 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         body { background-color: #020617; color: white; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-        .topo { background-color: #1e40af; padding: 25px 20px; text-align: center; border-bottom: 2px solid #1d4ed8; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+
+        .topo {
+            background-color: #1e40af;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid #1d4ed8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
         .header-content { display: flex; flex-direction: column; align-items: center; }
+
         .topo h1 { font-size: 1.5rem; font-style: italic; font-weight: 800; margin-bottom: 5px; }
         .topo span { font-weight: 300; color: #93c5fd; }
+
         .assinatura { font-size: 0.65rem; color: #93c5fd; letter-spacing: 1px; margin-top: 5px; text-transform: uppercase; }
         .cargo { font-size: 0.75rem; color: #cbd5e1; font-weight: bold; margin-top: 2px; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2px; }
-        .container { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-        .card-btn { display: flex; align-items: center; background-color: #0f172a; border: 1px solid #1e293b; padding: 18px; border-radius: 20px; text-decoration: none; color: white; width: 100%; transition: 0.1s; outline: none; -webkit-tap-highlight-color: transparent; }
-        .card-btn:active { transform: scale(0.97); background-color: #1e293b; border-color: #3b82f6; }
-        .icone { width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; border-radius: 15px; margin-right: 15px; font-size: 1.4rem; flex-shrink: 0; }
+
+        /* NOVA AREA DE RESULTADO */
+        .resultado {
+            background-color: #000;
+            padding: 15px;
+            font-family: monospace;
+            color: #4ade80;
+            min-height: 80px;
+            white-space: pre-line;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .container {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+        }
+
+        .card-btn {
+            display: flex;
+            align-items: center;
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            padding: 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            width: 100%;
+            transition: 0.1s;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-btn:active {
+            transform: scale(0.97);
+            background-color: #1e293b;
+            border-color: #3b82f6;
+        }
+
+        .icone {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            margin-right: 15px;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
         .bg-azul { background-color: rgba(59, 130, 246, 0.15); color: #3b82f6; }
         .bg-speed { background-color: rgba(139, 92, 246, 0.15); color: #a78bfa; }
         .bg-amarelo { background-color: rgba(251, 191, 36, 0.15); color: #fbbf24; }
         .bg-vermelho { background-color: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
         .texto b { display: block; font-size: 1.1rem; }
         .texto span { font-size: 0.8rem; color: #64748b; }
-        .rodape { background-color: #000; padding: 20px; border-top: 1px solid #1e293b; font-family: monospace; color: #4ade80; min-height: 110px; white-space: pre-line; }
     </style>
 </head>
 <body>
-    <header class="topo">
-        <div class="header-content">
-            <h1>AURA <span>NOC</span></h1>
-            <p class="assinatura">DESENVOLVIDA POR ROBERTH DAVINO</p>
-            <p class="cargo">COLABORADOR | SUPORTE TÉCNICO</p>
-        </div>
-    </header>
-    <main class="container">
-        <button onclick="getPublicIP()" class="card-btn">
-            <div class="icone bg-azul"><i class="fas fa-network-wired"></i></div>
-            <div class="texto"><b>Ver meu IP</b><span>WAN do dispositivo</span></div>
-        </button>
-        <a href="https://www.speedtest.net/pt" target="_blank" class="card-btn">
-            <div class="icone bg-speed"><i class="fas fa-tachometer-alt"></i></div>
-            <div class="texto"><b>Speedtest</b><span>Teste de banda Ookla</span></div>
-        </a>
-        <button onclick="identifyDNS()" class="card-btn">
-            <div class="icone bg-amarelo"><i class="fas fa-server"></i></div>
-            <div class="texto"><b>Identificar DNS</b><span>Ver servidor em uso</span></div>
-        </button>
-        <a href="https://downdetector.com.br/" target="_blank" class="card-btn">
-            <div class="icone bg-vermelho"><i class="fas fa-exclamation-triangle"></i></div>
-            <div class="texto"><b>Downdetector</b><span>Status de serviços globais</span></div>
-        </a>
-    </main>
-    <footer class="rodape">
-        <div id="console">> Sistema pronto para diagnóstico.</div>
-    </footer>
-    <script>
-        const log = document.getElementById('console');
-        async function getPublicIP() {
-            log.style.color = "#60a5fa";
-            log.innerText = "> Consultando WAN...";
-            try {
-                const res = await fetch('https://api.ipify.org?format=json');
-                const data = await res.json();
-                log.innerText = "> IP PÚBLICO: " + data.ip;
-            } catch { 
-                log.style.color = "#f87171";
-                log.innerText = "> Erro ao obter IP."; 
-            }
+
+<header class="topo">
+    <div class="header-content">
+        <h1>AURA <span>NOC</span></h1>
+        <p class="assinatura">DESENVOLVIDA POR ROBERTH DAVINO</p>
+        <p class="cargo">COLABORADOR | SUPORTE TÉCNICO</p>
+    </div>
+</header>
+
+<!-- RESULTADO AGORA FICA AQUI -->
+<div class="resultado" id="console">
+    > Sistema pronto para diagnóstico.
+</div>
+
+<main class="container">
+    <button onclick="getPublicIP()" class="card-btn">
+        <div class="icone bg-azul"><i class="fas fa-network-wired"></i></div>
+        <div class="texto"><b>Ver meu IP</b><span>WAN do dispositivo</span></div>
+    </button>
+
+    <a href="https://www.speedtest.net/pt" target="_blank" class="card-btn">
+        <div class="icone bg-speed"><i class="fas fa-tachometer-alt"></i></div>
+        <div class="texto"><b>Speedtest</b><span>Teste de banda Ookla</span></div>
+    </a>
+
+    <button onclick="identifyDNS()" class="card-btn">
+        <div class="icone bg-amarelo"><i class="fas fa-server"></i></div>
+        <div class="texto"><b>Identificar DNS</b><span>Ver servidor em uso</span></div>
+    </button>
+
+    <a href="https://downdetector.com.br/" target="_blank" class="card-btn">
+        <div class="icone bg-vermelho"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="texto"><b>Downdetector</b><span>Status de serviços globais</span></div>
+    </a>
+</main>
+
+<script>
+    const log = document.getElementById('console');
+
+    async function getPublicIP() {
+        log.style.color = "#60a5fa";
+        log.innerText = "> Consultando WAN...";
+
+        try {
+            const res = await fetch('https://api.ipify.org?format=json');
+            const data = await res.json();
+            log.style.color = "#4ade80";
+            log.innerText = "> IP PÚBLICO: " + data.ip;
+        } catch { 
+            log.style.color = "#f87171";
+            log.innerText = "> Erro ao obter IP."; 
         }
-        async function identifyDNS() {
-            log.style.color = "#fbbf24";
-            log.innerText = "> Rastreando servidor DNS...";
-            try {
-                const res = await fetch('https://1.1.1.1/cdn-cgi/trace');
-                const text = await res.text();
-                const lines = text.split('\n');
-                const data = {};
-                lines.forEach(line => {
-                    const parts = line.split('=');
-                    if (parts.length === 2) data[parts[0]] = parts[1];
-                });
-                log.style.color = "#4ade80";
-                log.innerText = `> DNS detectado via: ${data.colo}\n> Gateway: ${data.gateway === 'off' ? 'Provedor Local' : 'Cloudflare'}`;
-            } catch {
-                log.style.color = "#f87171";
-                log.innerText = "> Erro ao rastrear DNS.";
-            }
+    }
+
+    async function identifyDNS() {
+        log.style.color = "#fbbf24";
+        log.innerText = "> Rastreando servidor DNS...";
+
+        try {
+            const res = await fetch('https://1.1.1.1/cdn-cgi/trace');
+            const text = await res.text();
+
+            const lines = text.split('\n');
+            const data = {};
+
+            lines.forEach(line => {
+                const parts = line.split('=');
+                if (parts.length === 2) data[parts[0]] = parts[1];
+            });
+
+            log.style.color = "#4ade80";
+            log.innerText = `> DNS detectado via: ${data.colo}\n> Gateway: ${data.gateway === 'off' ? 'Provedor Local' : 'Cloudflare'}`;
+
+        } catch {
+            log.style.color = "#f87171";
+            log.innerText = "> Erro ao rastrear DNS.";
         }
-    </script>
+    }
+</script>
+
 </body>
 </html>
